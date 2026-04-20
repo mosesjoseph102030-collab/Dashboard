@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+
+{% block title %}{{ business.business_name }} - Book Appointment{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 4rem 2rem; text-align: center;">
+    <div class="container">
+        <h1 style="font-size: 48px; margin-bottom: 1rem;">{{ business.business_name }}</h1>
+        <p style="font-size: 20px; margin-bottom: 2rem;">Book your appointment online</p>
+        <a href="#booking" class="btn btn-success" style="font-size: 18px;">Book Now</a>
+    </div>
+</section>
+
+<!-- Services Section -->
+<section style="padding: 4rem 0; background: white;">
+    <div class="container">
+        <div class="section-header">
+            <h2>Our Services</h2>
+            <p>Professional services at great prices</p>
+        </div>
+        
+        {% if services|length == 0 %}
+            <div style="text-align: center; padding: 3rem; background: #f8f9fa; border-radius: 8px;">
+                <p style="font-size: 18px; color: #6c757d;">No services available yet.</p>
+            </div>
+        {% else %}
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
+                {% for service in services %}
+                <div style="background: white; border: 2px solid #dee2e6; border-radius: 8px; padding: 2rem;">
+                    <h3 style="color: #2c3e50; margin-bottom: 1rem; font-size: 24px;">{{ service.name }}</h3>
+                    
+                    <div style="margin-bottom: 1rem;">
+                        <span style="font-size: 32px; font-weight: bold; color: #27ae60;">₦{{ "%.2f"|format(service.price) }}</span>
+                    </div>
+                    
+                    <div style="color: #6c757d; margin-bottom: 1rem;">
+                        <strong>Duration:</strong> {{ service.duration }} minutes
+                    </div>
+                    
+                    {% if service.description %}
+                    <p style="color: #6c757d; font-size: 14px;">{{ service.description }}</p>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Booking Section -->
+<section id="booking" style="padding: 4rem 0; background: #f8f9fa;">
+    <div class="container" style="max-width: 600px;">
+        <div class="section-header">
+            <h2>Book Your Appointment</h2>
+            <p>Fill in the form below</p>
+        </div>
+        
+        <div style="background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+            <form method="POST" action="{{ url_for('book_appointment_for_business', slug=business.slug) }}" id="booking-form">
+                <div class="form-group">
+                    <label class="form-label">Your Name *</label>
+                    <input type="text" name="customer_name" class="form-input" required placeholder="Enter your full name">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Phone Number *</label>
+                    <input type="tel" name="customer_phone" class="form-input" required placeholder="08012345678">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Select Service *</label>
+                    <select name="service_id" id="service-select" class="form-select" required>
+                        <option value="">-- Choose a service --</option>
+                        {% for service in services %}
+                        <option value="{{ service.id }}" 
+                                data-price="{{ service.price }}" 
+                                data-duration="{{ service.duration }}">
+                            {{ service.name }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Price</label>
+                    <input type="text" id="price-display" class="form-input" readonly placeholder="Select service">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Duration</label>
+                    <input type="text" id="duration-display" class="form-input" readonly placeholder="Select service">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Preferred Date *</label>
+                    <input type="date" name="appointment_date" class="form-input" required min="{{ today }}">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Preferred Time *</label>
+                    <input type="time" name="appointment_time" class="form-input" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Additional Notes (Optional)</label>
+                    <textarea name="notes" class="form-input" rows="3" placeholder="Any special requests?"></textarea>
+                </div>
+                
+                <button type="submit" class="btn btn-success" style="width: 100%; font-size: 18px;">
+                    Book Now
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- Auto-fill JavaScript -->
+<script>
+document.getElementById('service-select').addEventListener('change', function() {
+    const selectedOption = this.options[this.selectedIndex];
+    
+    if (selectedOption.value) {
+        const price = selectedOption.getAttribute('data-price');
+        const duration = selectedOption.getAttribute('data-duration');
+        
+        document.getElementById('price-display').value = '₦' + parseFloat(price).toFixed(2);
+        document.getElementById('duration-display').value = duration + ' minutes';
+    } else {
+        document.getElementById('price-display').value = '';
+        document.getElementById('duration-display').value = '';
+    }
+});
+</script>
+{% endblock %}

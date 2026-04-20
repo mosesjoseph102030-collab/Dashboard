@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Add Service{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="card" style="max-width: 600px;">
+        <h2 class="card-title">Add New Service</h2>
+        
+        <form method="POST">
+            {{ form.hidden_tag() }}
+            
+            <div class="form-group">
+                {{ form.name.label(class="form-label") }}
+                {{ form.name(class="form-input", placeholder="e.g., Haircut, Braiding, Manicure") }}
+                {% if form.name.errors %}
+                    <p class="form-error">{{ form.name.errors[0] }}</p>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                {{ form.price.label(class="form-label") }}
+                {{ form.price(class="form-input", placeholder="e.g., 2500") }}
+                {% if form.price.errors %}
+                    <p class="form-error">{{ form.price.errors[0] }}</p>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                {{ form.duration.label(class="form-label") }}
+                {{ form.duration(class="form-input", placeholder="e.g., 30") }}
+                {% if form.duration.errors %}
+                    <p class="form-error">{{ form.duration.errors[0] }}</p>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                {{ form.description.label(class="form-label") }}
+                {{ form.description(class="form-input", rows="3", placeholder="Optional description of the service") }}
+                {% if form.description.errors %}
+                    <p class="form-error">{{ form.description.errors[0] }}</p>
+                {% endif %}
+            </div>
+
+            {{ form.submit(class="btn") }}
+        </form>
+
+        <div class="text-center" style="margin-top: 15px;">
+            <a href="{{ url_for('services') }}" class="link">← Back to Services</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

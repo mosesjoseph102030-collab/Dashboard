@@ -1,0 +1,109 @@
+{% extends "base_auth.html" %}
+
+{% block title %}Subscription Expired - MicroBiz{% endblock %}
+
+{% block content %}
+<div style="min-height: 100vh; display: flex; align-items: center; justify-content: center;">
+    <div style="max-width: 600px; width: 100%; padding: 20px;">
+        
+        <!-- Expired Notice -->
+        <div style="background: white; padding: 40px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); text-align: center;">
+            
+            <div style="font-size: 64px; margin-bottom: 20px;">⏰</div>
+            
+            <h1 style="color: #dc3545; margin-bottom: 10px;">Subscription Expired</h1>
+            
+            {% if user.subscription_status == 'trial' %}
+                <p style="color: #666; font-size: 18px; margin-bottom: 30px;">
+                    Your 14-day free trial has ended. Renew now to continue using MicroBiz!
+                </p>
+            {% else %}
+                <p style="color: #666; font-size: 18px; margin-bottom: 30px;">
+                    Your subscription has expired. Renew now to regain access to your dashboard!
+                </p>
+            {% endif %}
+            
+            <!-- Pricing -->
+            <div style="background: #f8f9fa; padding: 30px; border-radius: 8px; margin-bottom: 30px;">
+                <h2 style="color: #2c3e50; margin-bottom: 20px;">Continue Your Business</h2>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+                    <!-- Monthly -->
+                    <div style="background: white; padding: 25px; border-radius: 8px; border: 2px solid #667eea;">
+                        <h3 style="color: #667eea; margin-bottom: 10px;">Monthly</h3>
+                        <div style="font-size: 36px; font-weight: bold; color: #2c3e50; margin-bottom: 10px;">
+                            ₦5,000
+                        </div>
+                        <p style="color: #666; font-size: 14px;">per month</p>
+                    </div>
+                    
+                    <!-- Annual -->
+                    <div style="background: #667eea; padding: 25px; border-radius: 8px; position: relative;">
+                        <span style="position: absolute; top: -10px; right: 10px; background: #ffc107; color: #856404; padding: 4px 12px; border-radius: 12px; font-size: 12px; font-weight: bold;">SAVE ₦10K</span>
+                        <h3 style="color: white; margin-bottom: 10px;">Annual</h3>
+                        <div style="font-size: 36px; font-weight: bold; color: white; margin-bottom: 10px;">
+                            ₦50,000
+                        </div>
+                        <p style="color: rgba(255,255,255,0.9); font-size: 14px;">per year</p>
+                    </div>
+                </div>
+                
+                <p style="color: #28a745; font-weight: 600; margin-bottom: 0;">✓ Unlimited Appointments</p>
+                <p style="color: #28a745; font-weight: 600; margin-bottom: 0;">✓ Unlimited Services</p>
+                <p style="color: #28a745; font-weight: 600;">✓ Your Own Booking Page</p>
+            </div>
+            
+            <!-- Payment Instructions -->
+            <div style="background: #e3f2fd; padding: 30px; border-radius: 8px; text-align: left; margin-bottom: 30px;">
+                <h3 style="color: #1976d2; margin-bottom: 20px; text-align: center;">💳 Payment Instructions</h3>
+                
+                <div style="margin-bottom: 15px;">
+                    <strong style="color: #2c3e50;">Bank:</strong> 
+                    <span style="color: #666;">Opay</span>
+                </div>
+                
+                <div style="margin-bottom: 15px;">
+                    <strong style="color: #2c3e50;">Account Number:</strong> 
+                    <span style="color: #666; font-size: 24px; font-weight: bold;">8138405719</span>
+                </div>
+                
+                <div style="margin-bottom: 20px;">
+                    <strong style="color: #2c3e50;">Account Name:</strong> 
+                    <span style="color: #666;">Moses Joseph Akanmu</span>
+                </div>
+                
+                <div style="border-top: 2px dashed #1976d2; padding-top: 20px;">
+                    <p style="color: #2c3e50; margin-bottom: 10px;"><strong>After Payment:</strong></p>
+                    <ol style="color: #666; padding-left: 20px; line-height: 1.8;">
+                        <li>Take screenshot of payment confirmation</li>
+                        <li>Send to WhatsApp: <strong style="color: #25D366;">+234 813 840 5719</strong></li>
+                        <li>Include your business name: <strong>{{ user.business_name }}</strong></li>
+                        <li>We'll activate your account within 1 hour!</li>
+                    </ol>
+                </div>
+            </div>
+            
+            <!-- WhatsApp Button -->
+            <a href="https://wa.me/2348138405719?text=Hi!%20I%20just%20paid%20for%20MicroBiz%20subscription.%20Business:%20{{ user.business_name }}" 
+               target="_blank"
+               style="display: inline-block; background: #25D366; color: white; padding: 15px 40px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 18px; margin-bottom: 20px;">
+                📱 Send Payment Proof on WhatsApp
+            </a>
+            
+            <div style="margin-top: 20px;">
+                <a href="{{ url_for('logout') }}" style="color: #666; text-decoration: none; font-size: 14px;">
+                    Logout →
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+@media (max-width: 768px) {
+    div[style*="grid-template-columns: 1fr 1fr"] {
+        grid-template-columns: 1fr !important;
+    }
+}
+</style>
+{% endblock %}

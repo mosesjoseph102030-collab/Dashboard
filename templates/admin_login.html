@@ -1,0 +1,26 @@
+{% extends "base_auth.html" %}
+
+{% block title %}Admin Login - MicroBiz{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="card">
+        <h2 class="card-title">🔐 Admin Login</h2>
+        
+        <form method="POST">
+            <div class="form-group">
+                <label class="form-label">Admin Password</label>
+                <input type="password" name="password" class="form-input" required placeholder="Enter admin password" autofocus>
+            </div>
+
+            <button type="submit" class="btn">Login as Admin</button>
+        </form>
+        
+        <div class="text-center">
+            <p class="text-muted">
+                <a href="{{ url_for('index') }}" class="link">← Back to Home</a>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}
